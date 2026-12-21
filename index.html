@@ -22,7 +22,26 @@
 
   <main>
     <h2>Abstract</h2>
-    <p>Paste your abstract here.</p>
+    <p>Wi-Fi encrypts payloads but still transmits link-layer headers in the clear, so any
+passive listener can see which devices are communicating. This gap in security can lead to
+tracking and monitoring of traffic of a single device by an outside actor. SlyFi, an identifier-
+free link-layer protocol, closes this gap by encrypting the entire frame, including the header.
+By making the exchange completely pairwise, it loses the plaintext fields that 802.11’s virtual
+carrier sensing relies on, the duration field and the RTS/CTS exchange. This paper asks what
+the trade-offs are between restoring collision avoidance in a header-encrypted link layer,
+privacy, backwards compatibility, and the performance costs each option carries. We
+organize possible designs into six options: the SlyFi baseline, a shared group key for a
+collision-avoidance header, a minimal public header, duration rounding, rotating tokens for
+MAC addresses, and padded frames. We compare them against a passive-outsider threat
+model on four criteria: privacy, collision-avoidance effectiveness, backward compatibility
+with 802.11, and computational overhead. the central observation is that the problem reduces
+to one question, who gets to know that the medium is reserved? Any party able to know
+correctly can learn the reservation, so the designs differ only in where that boundary is
+drawn. This can be done by cryptographic membership, by information reduction, or by
+abandoning reservations entirely. It’s argued that a group-key collision-avoidance header is
+the most balanced option for closed networks and that a minimal public header with rounded
+durations is the most realistic option for open networks. The analysis is fully qualitative and
+are estimations.</p>
 
     <h2>Introduction</h2>
     <p>What problem are you solving, and why does it matter?</p>
