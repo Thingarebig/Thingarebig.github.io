@@ -82,11 +82,23 @@ desktop CPUs.
 The analysis is qualitative and analytical, nothing was implemented or simulated.</p>
 
     <h2>Method</h2>
-    <p>XXX</p>
+<p>This is a purely qualitative and analytical study with no implementation or simulation. Six link-layer 
+  designs are compared, having SlyFi's full-frame encryption as the baseline: the baseline itself, 
+  a group-key collision avoidance layer, a minimal public header, rounded durations, rotating MAC 
+  address tokens and padded frames. Each is rated on privacy, collision avoidance, backward 
+  compatibility with 802.11 and overhead, against a passive outsider on a closed network.</p>
 
-    <h2>Results</h2>
-    <p>ZZZ</p>
-    <!-- <figure><img src="figure1.png" alt="Describe the figure" style="max-width:100%"><figcaption>Figure 1: Caption</figcaption></figure> -->
+<h2>Results</h2>
+<p>Restoring collision avoidance comes down to deciding who may know that the medium is reserved. 
+  SlyFi offers the strongest privacy but gives up virtual carrier sensing. For closed networks, a 
+  group-key layer combined with rounded durations and padding is judged the best balance, at the 
+  cost of exposing timing to members and requiring hardware changes. For open networks, a minimal 
+  public header with rounded durations and padding is the most realistic option. These ratings are 
+  reasoned judgments, not measurements.</p>
+    <figure>
+  <img src="figure1.png" style="max-width:100%" alt="Comparison of six designs. SlyFi has very strong privacy and low overhead but weak collision avoidance and low compatibility. Group-key has strong privacy and viable collision avoidance, with low to medium compatibility and medium to high overhead. Minimal header has weak to moderate privacy, viable collision avoidance, high compatibility and low overhead. Rounded durations has moderate to strong privacy against traffic analysis, viable collision avoidance with some idle airtime, high compatibility and low to medium overhead. Rotating tokens has strong privacy against linking, viable collision avoidance, medium compatibility and medium to high overhead. Padded frames has moderate privacy, viable collision avoidance, high compatibility and low overhead with a bandwidth cost.">
+  <figcaption>Figure 1: Qualitative comparison of the six designs against a passive outsider (A1). Ratings are judgments, not measurements.</figcaption>
+</figure>
 
     <h2>Limitations and future work</h2>
     <p>Restoring collision avoidance in a header-encrypted link layer reduces to deciding who may
