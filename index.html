@@ -94,7 +94,7 @@ The analysis is qualitative and analytical, nothing was implemented or simulated
   group-key layer combined with rounded durations and padding is judged the best balance, at the 
   cost of exposing timing to members and requiring hardware changes. For open networks, a minimal 
   public header with rounded durations and padding is the most realistic option. These ratings are 
-  reasoned judgments, not measurements.</p>
+  analytical, not measurements.</p>
     <figure>
   <img src="figure1.png" style="max-width:100%" alt="Comparison of six designs. SlyFi has very strong privacy and low overhead but weak collision avoidance and low compatibility. Group-key has strong privacy and viable collision avoidance, with low to medium compatibility and medium to high overhead. Minimal header has weak to moderate privacy, viable collision avoidance, high compatibility and low overhead. Rounded durations has moderate to strong privacy against traffic analysis, viable collision avoidance with some idle airtime, high compatibility and low to medium overhead. Rotating tokens has strong privacy against linking, viable collision avoidance, medium compatibility and medium to high overhead. Padded frames has moderate privacy, viable collision avoidance, high compatibility and low overhead with a bandwidth cost.">
   <figcaption>Figure 1: Qualitative comparison of the six designs against a passive outsider (A1). Ratings are analytical.</figcaption>
