@@ -45,7 +45,41 @@ durations is the most realistic option for open networks. The analysis is fully 
 are estimations.</p>
 
     <h2>Introduction</h2>
-    <p>What problem are you solving, and why does it matter?</p>
+    <p>Wi-Fi is often assumed as fully encrypted, but the encryption only covers the payload.
+In a network protected by WPA2, the data inside each frame is protected, while the MAC
+header around it, including the transmitter and receiver addresses, is sent in the clear so that
+every nearby device can tell whether a frame is meant for it and how long the medium will
+stay busy. A passive eavesdropper with an inexpensive radio can therefore see which devices
+are present, which networks they use, and which pairs of devices communicate, without
+breaking any cryptography. Because a device that keeps one hardware address is
+recognizable at a home router, a coffee shop, and a corporate office, this gap supports
+tracking across networks and over time.
+Operating systems now randomize MAC addresses to reduce the problem, but
+randomization is only a partial remedy. Randomization does nothing about the addresses
+carried by frames after a device joins a network, every data and control frame still names its
+transmitter and receiver. A more complete approach removes identifiers from the link layer
+altogether. SlyFi [1] is the best example I’ve found. It encrypts the entire frame, including the
+header, and replaces the visible joining handshake with a protocol in which only the intended
+partner can recognize a transmission, leading to a completely pairwise connection.
+It does come with a price, 802.11 avoids collisions partly through information that
+must be readable by bystanders, the duration field that sets each device’s Network Allocation
+Vector (NAV), and the RTS/CTS exchange that tells hidden devices to stay quiet and wait.
+Only the sender and receiver can read the header, other devices cannot read and abide by the
+reservations, and collisions will grow with the number of devices sharing a router. SlyFi
+therefore gets the strongest privacy by giving up virtual carrier sensing, relying on physical
+carrier sensing.
+5
+This paper explores the resulting problem, the research question is: what are the ways
+we can keep privacy in the link layer while balancing performance and virtual carrier
+sensing? We make four contributions. First, we state the problem precisely and show that it
+reduces to deciding who may know that the medium is reserved (Section 6). Second, we
+organize six candidate designs into a common framework. Third, we compare them on
+privacy, collision-avoidance effectiveness, backward compatibility with 802.11, and
+computational overhead, using a passive-outsider threat model. Fourth, we revisit the claim
+that modern hardware removes the original objection to SlyFi’s simpler designs, and we
+argue that the relevant quantity is per-frame latency in hardware, not aggregate throughput on
+desktop CPUs.
+The analysis is qualitative and analytical, nothing was implemented or simulated.</p>
 
     <h2>Method</h2>
     <p>Describe your approach.</p>
