@@ -89,7 +89,14 @@ The analysis is qualitative and analytical, nothing was implemented or simulated
     <!-- <figure><img src="figure1.png" alt="Describe the figure" style="max-width:100%"><figcaption>Figure 1: Caption</figcaption></figure> -->
 
     <h2>Limitations and future work</h2>
-    <p>What didn't you cover?</p>
+    <p>Restoring collision avoidance in a header-encrypted link layer reduces to deciding who may
+know that the medium is reserved, and every design answers by cryptographic membership,
+information reduction, or not reserving. For closed networks, a group-keyed collision-
+avoidance layer with quantized durations and padding offers the best balance, at the cost of
+trusting members with timing information and changing hardware response paths. For open
+networks, a minimal public header with quantization and padding is most realistic. Rotating
+tokens help with identity but cannot restore collision avoidance. Revisiting SlyFi’s rejected
+designs depends on per-frame latency in hardware, not aggregate desktop throughput.</p>
 
     <h2>References</h2>
     <ol>
